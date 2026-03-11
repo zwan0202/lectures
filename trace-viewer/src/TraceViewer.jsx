@@ -511,6 +511,19 @@ function renderLines({trace, currentPath, currentLineNumber, currentStepIndex, t
   const stepOverBackwardIcon = "↖️";
   const stepOverForwardIcon = "↗️";
   const stepUpIcon = "⤴️";
+  const exportPdfIcon = "📄";
+  const handleExportPdf = () => {
+    // Navigate to the last step so all content is visible
+    const lastStepIndex = trace.steps.length - 1;
+    updateUrlParams({ step: lastStepIndex, source: null, line: null }, navigate);
+    // Wait for re-render and MathJax typeset, then print
+    setTimeout(() => {
+      if (window.MathJax) {
+        window.MathJax.typeset();
+      }
+      setTimeout(() => window.print(), 300);
+    }, 500);
+  };
   const buttons = (
     <span className="icon-buttons">
       <button title="Toggle animation (whether to gradually show content when stepping through) [shortcut: A]" onClick={() => toggleAnimateMode({animateMode, navigate})}>{animateIcon}</button>
@@ -520,6 +533,7 @@ function renderLines({trace, currentPath, currentLineNumber, currentStepIndex, t
       <button title="Step over backward (stay at this level of the stack) [shortcut: k or shift-left]" onClick={() => stepOverBackward({trace, currentStepIndex, navigate})}>{stepOverBackwardIcon}</button>
       <button title="Step over forward (stay at this level of the stack) [shortcut: j or shift-right]" onClick={() => stepOverForward({trace, currentStepIndex, navigate})}>{stepOverForwardIcon}</button>
       <button title="Step forward until we're out of this function [shortcut: u]" onClick={() => stepUp({trace, currentStepIndex, navigate})}>{stepUpIcon}</button>
+      <button title="Export lecture to PDF (goes to last step and opens print dialog)" onClick={handleExportPdf}>{exportPdfIcon}</button>
     </span>
   )
 
