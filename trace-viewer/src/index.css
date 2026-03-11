@@ -207,3 +207,40 @@ button {
 .cloaked {
   opacity: 0.2;
 }
+
+@media print {
+  /* Hide interactive elements */
+  .icon-buttons,
+  .env-panel {
+    display: none !important;
+  }
+
+  /* Remove sticky header */
+  .header {
+    position: static;
+  }
+
+  /* Remove min-width constraints */
+  .lines-panel {
+    min-width: unset;
+  }
+
+  .renderings {
+    width: auto;
+  }
+
+  /* Show all lines (no cloaking) */
+  .cloaked {
+    opacity: 1;
+  }
+
+  /* Remove flex centering gap */
+  .trace-viewer-container {
+    display: block;
+  }
+
+  /* Ensure page breaks work well */
+  .line {
+    break-inside: avoid;
+  }
+}
